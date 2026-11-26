@@ -1,0 +1,112 @@
+[data-page="water-touch"] { background: #0c2027; color-scheme: dark; }
+[data-page="water-touch"] .scene-nav { z-index: 40; }
+[data-page="water-touch"] .scene-link { color: #def9f3; background: #edffff20; border: 1px solid #edffff28; backdrop-filter: blur(15px); }
+[data-page="water-touch"] .scene-link[aria-current="page"] { background: #dbf5ed; color: #193738; outline: 0; }
+[data-page="water-touch"] .scene-link:focus-visible { box-shadow: 0 0 0 3px #0c2027, 0 0 0 5px #dff8f2; }
+.water-scene { position: relative; width: 100%; height: 100svh; min-height: 420px; overflow: hidden; color: #e6f6ef; background: #0c2027; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; }
+.water-scene [hidden] { display: none !important; }
+.water-scene button, .water-scene input { font: inherit; }
+.water-scene button { appearance: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.water-scene button:disabled { opacity: .55; cursor: default; }
+.water-scene button:focus-visible, .water-scene input:focus-visible { outline: 2px solid #b9f6e3; outline-offset: 5px; }
+.water-stage { position: absolute; inset: 0; touch-action: none; }
+.water-stage canvas, .water-markers { display: block; width: 100%; height: 100%; }
+.water-video { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.water-markers { position: absolute; inset: 0; pointer-events: none; }
+.water-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #05171977, transparent 30%, transparent 55%, #051719a8); pointer-events: none; }
+.water-header { position: absolute; top: 103px; left: 38px; right: 38px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.water-kicker { display: flex; gap: 12px; align-items: center; color: #c8ece28c; font-size: 8px; letter-spacing: .15em; }
+.water-kicker i { width: 3px; height: 3px; border-radius: 50%; background: #d8f8ec80; }
+.water-live { display: flex; align-items: center; gap: 8px; color: #c5e0d780; font-size: 8px; letter-spacing: .12em; }
+.water-live i { width: 5px; height: 5px; border-radius: 50%; background: #9cbab080; }
+[data-phase="live"] .water-live { color: #d3f9e8; }
+[data-phase="live"] .water-live i { background: #aff2cc; box-shadow: 0 0 0 4px #aff2cc14; }
+.water-stats { position: absolute; top: 35px; right: 38px; display: flex; align-items: center; gap: 21px; pointer-events: none; }
+.water-stats > div { display: flex; align-items: center; gap: 12px; }
+.water-stats > div > span { font-size: 7px; color: #b8d8ce85; letter-spacing: .13em; }
+.water-stats strong { color: #dfede5; font-size: 24px; line-height: 1; font-weight: 350; font-variant-numeric: tabular-nums; }
+.water-stats small { margin-left: 5px; color: #c2d8cf57; font-size: 11px; }
+.water-stats > i { width: 1px; height: 21px; background: #c1e8dc26; }
+.water-brand { position: absolute; z-index: 2; left: 38px; bottom: 82px; pointer-events: none; }
+.water-wordmark { position: relative; font-weight: 450; font-size: clamp(52px, 6.5vw, 98px); line-height: .94; letter-spacing: -.075em; color: #eaf4e9; }
+.water-wordmark > span { font-weight: 250; color: #d1e6ddba; }
+.water-wordmark sup { position: absolute; top: 2px; right: -15px; font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.water-brand p { font-size: 10px; color: #cbdfd27d; margin: 21px 0 0; letter-spacing: -.02em; }
+.water-controls { position: absolute; z-index: 4; right: 38px; bottom: 84px; display: flex; align-items: center; gap: 16px; padding: 13px 16px; border-radius: 24px; border: 1px solid #ecfff122; background: #102c3033; backdrop-filter: blur(17px); }
+.water-intensity { display: flex; gap: 11px; align-items: center; color: #cbe4d49e; font-size: 9px; }
+.water-intensity input { width: 65px; height: 3px; accent-color: #cae5d6; cursor: pointer; }
+.water-intensity output { font-size: 8px; color: #a9cec393; font-variant-numeric: tabular-nums; width: 15px; }
+.water-control-divider { width: 1px; height: 15px; background: #d9fff021; }
+.water-show-markers { display: flex; align-items: center; gap: 8px; color: #cee2d5b8; font-size: 9px !important; padding: 3px 0; border: 0; background: none; white-space: nowrap; }
+.water-show-markers span { font-size: 6px; color: #d2ead789; }
+.water-show-markers[aria-pressed="false"] { opacity: .5; }
+.water-reset { border: 0; background: none; padding: 0; color: #c2dacf9e; font-size: 20px !important; line-height: 1; }
+.water-camera-toggle { padding: 5px 0 5px 13px; border: 0; border-left: 1px solid #d9fff026; background: none; font-size: 9px !important; color: #d8e8d8c9; white-space: nowrap; }
+.water-footer { position: absolute; left: 38px; right: 38px; bottom: 28px; display: flex; justify-content: space-between; font-size: 7px; letter-spacing: .1em; color: #a7c9ba66; pointer-events: none; }
+.water-footer > span:last-child { letter-spacing: -.015em; font-size: 8px; }
+.water-footer i { margin: 0 9px; font-style: normal; }
+.water-intro { position: absolute; z-index: 5; inset: 124px 20px 185px; display: grid; place-items: center; pointer-events: none; }
+.water-intro-card { width: min(330px, 100%); text-align: center; pointer-events: auto; }
+.water-emblem { position: relative; width: 104px; height: 92px; margin: 0 auto 26px; }
+.water-emblem i { position: absolute; left: 50%; top: 62%; width: 99px; height: 29px; border: 1px solid #c5e8dc3b; border-radius: 50%; transform: translate(-50%, -50%); }
+.water-emblem i:nth-child(2) { width: 68px; height: 20px; border-color: #c5e8dc61; }
+.water-emblem i:nth-child(3) { width: 34px; height: 10px; border-color: #c5e8dc94; }
+.water-emblem b { position: absolute; font-size: 39px; font-weight: 200; color: #d0ebdc; top: 0; left: calc(50% - 11px); }
+.water-intro-eyebrow { display: block; color: #b8d7c87a; font-size: 7px; letter-spacing: .16em; }
+.water-intro h2 { color: #deefe1; font-size: 31px; font-weight: 400; line-height: 1.45; letter-spacing: -.06em; margin: 18px 0 16px; }
+.water-intro-copy { color: #b6d1c39c; font-size: 11px; line-height: 1.9; margin: 0 0 25px; }
+.water-start { display: flex; align-items: center; justify-content: space-between; width: 210px; margin: auto; padding: 13px 17px; border: 1px solid #e3f4dc; border-radius: 24px; color: #274940; background: #dcecd6; font-size: 11px !important; box-shadow: 0 0 28px #d5efc511; }
+.water-start > span { font-size: 18px; font-weight: 300; line-height: 1; }
+.water-preview { border: 0; background: none; color: #b3d2c07a; font-size: 9px !important; margin-top: 15px; padding: 5px 12px; }
+.water-message { margin: 15px 0 0; color: #cce6d3b8; font-size: 10px; line-height: 1.7; word-break: keep-all; }
+.water-message:empty { display: none; }
+@media (max-width: 1050px) {
+  .water-brand { bottom: 142px; }
+  .water-controls { left: 38px; right: auto; bottom: 72px; }
+  .water-intro { bottom: 240px; }
+}
+@media (max-width: 600px) {
+  .water-header { left: 23px; right: 23px; top: 91px; }
+  .water-kicker { font-size: 6px; gap: 7px; letter-spacing: .08em; }
+  .water-live { font-size: 6px; gap: 5px; }
+  .water-stats { right: 22px; top: 24px; gap: 11px; }
+  .water-stats > div { gap: 6px; }
+  .water-stats > div > span { font-size: 5px; letter-spacing: .04em; }
+  .water-stats strong { font-size: 19px; }
+  .water-stats small { font-size: 9px; margin-left: 3px; }
+  .water-brand { left: 24px; bottom: 146px; }
+  .water-wordmark { font-size: clamp(49px, 13vw, 70px); }
+  .water-wordmark sup { font-size: 10px; right: -12px; }
+  .water-brand p { margin-top: 17px; font-size: 8px; }
+  .water-controls { left: 22px; right: 22px; bottom: 72px; padding: 12px 14px; gap: 11px; justify-content: space-between; }
+  .water-intensity { gap: 6px; font-size: 8px; }
+  .water-intensity input { width: 48px; }
+  .water-intensity output { display: none; }
+  .water-show-markers { font-size: 8px !important; gap: 5px; }
+  .water-camera-toggle { padding-left: 9px; font-size: 8px !important; }
+  .water-intro { inset: 117px 23px 246px; }
+  .water-emblem { height: 77px; margin-bottom: 14px; }
+  .water-intro h2 { font-size: 27px; margin-top: 14px; }
+  .water-intro-copy { font-size: 10px; margin-bottom: 20px; }
+  .water-footer { left: 24px; right: 24px; bottom: 22px; flex-direction: column; gap: 8px; font-size: 6px; }
+  .water-footer > span:last-child { font-size: 7px; }
+}
+@media (max-height: 700px) {
+  .water-emblem { display: none; }
+  .water-intro h2 { font-size: 25px; margin: 12px 0; }
+  .water-intro-copy { margin-bottom: 16px; font-size: 10px; }
+  .water-brand { bottom: 133px; }
+  .water-brand p { margin-top: 13px; }
+}
+@media (max-height: 520px) {
+  .water-header { top: 24px; left: 95px; }
+  .water-stats { display: none; }
+  .water-intro { inset: 65px 20px 90px; }
+  .water-intro h2 { font-size: 22px; }
+  .water-intro-copy { display: none; }
+  .water-brand { left: 23px; bottom: 84px; }
+  .water-wordmark { font-size: 42px; }
+  .water-brand p { display: none; }
+  .water-controls { left: 23px; bottom: 32px; }
+  .water-footer { display: none; }
+}

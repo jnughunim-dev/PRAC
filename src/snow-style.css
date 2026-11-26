@@ -1,0 +1,85 @@
+[data-page="snow"] { background: #a8bdcb; color-scheme: light; }
+[data-page="snow"] .scene-nav { z-index: 40; }
+[data-page="snow"] .scene-link { color: #4c677d; background: #f7fbffb0; border: 1px solid #ffffff80; backdrop-filter: blur(12px); }
+[data-page="snow"] .scene-link[aria-current="page"] { background: #56788f; color: #f4faff; outline: 0; }
+.snow-scene { position: relative; width: 100%; height: 100svh; min-height: 400px; overflow: hidden; background: #a8bdcb; color: #f4faff; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; }
+.snow-scene [hidden] { display: none !important; }
+.snow-scene :is(button, input) { font-family: inherit; }
+.snow-scene button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.snow-scene button:disabled { opacity: .55; cursor: default; }
+.snow-scene button:focus-visible { outline: 2px solid #eff9ff; outline-offset: 5px; }
+.snow-stage { position: absolute; inset: 0; touch-action: none; }
+.snow-stage canvas, .snow-canvas { display: block; width: 100%; height: 100%; }
+.snow-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.snow-canvas { position: absolute; inset: 0; pointer-events: none; }
+.snow-vignette { position: absolute; inset: 0; background: linear-gradient(180deg,#435b6b32,transparent 28%,transparent 64%,#20384a70); pointer-events: none; }
+.snow-header { position: absolute; top: 107px; left: 38px; right: 38px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.snow-header > span { display: flex; gap: 12px; align-items: center; font-size: 8px; letter-spacing: .12em; color: #eff7ffad; }
+.snow-header > span i { width: 3px; height: 3px; border-radius: 50%; background: #f6fbff80; }
+.snow-status { display: flex; align-items: center; gap: 7px; font-size: 8px; color: #f4f8ffad; letter-spacing: .13em; }
+.snow-status i { width: 5px; height: 5px; border-radius: 50%; background: #d5e4ed; }
+[data-mode="live"] .snow-status i { background: #c6f4e1; box-shadow: 0 0 0 4px #c6f4e11c; }
+.snow-stats { position: absolute; top: 30px; right: 38px; display: flex; gap: 21px; align-items: center; pointer-events: none; }
+.snow-stats > div { display: flex; align-items: center; gap: 13px; }
+.snow-stats span { font-size: 7px; letter-spacing: .1em; color: #ebf5fcb3; }
+.snow-stats b { font-size: 24px; font-weight: 350; font-variant-numeric: tabular-nums; min-width: 28px; }
+.snow-stats > i { width: 1px; height: 20px; background: #f2f9ff40; }
+.snow-stats #snow-person { font-size: 10px; }
+.snow-brand { position: absolute; left: 38px; bottom: 85px; pointer-events: none; }
+.snow-brand h1 { margin: 0; font-size: clamp(80px,10vw,145px); font-weight: 350; line-height: .8; letter-spacing: -.085em; }
+.snow-brand h1 span { display: inline-block; font-size: .29em; margin-left: 8px; vertical-align: top; letter-spacing: 0; font-weight: 200; }
+.snow-brand p { margin: 26px 0 0; font-size: 10px; color: #e5eff7b0; letter-spacing: -.025em; }
+.snow-controls { position: absolute; right: 38px; bottom: 87px; display: flex; align-items: center; gap: 17px; padding: 12px 17px; border: 1px solid #f8fcff4d; border-radius: 25px; background: #b7d1e322; backdrop-filter: blur(15px); }
+.snow-controls button { border: 0; padding: 4px 0; background: none; color: #f0f7fd; font-size: 9px; white-space: nowrap; }
+.snow-controls button span { margin-left: 12px; font-size: 17px; line-height: 1; }
+.snow-controls > i { width: 1px; height: 14px; background: #edf7ff40; }
+.snow-controls:has(.snow-camera[hidden]) > i { display: none; }
+.snow-footer { position: absolute; left: 38px; right: 38px; bottom: 26px; display: flex; justify-content: space-between; font-size: 7px; color: #e6f2fb8c; letter-spacing: .1em; pointer-events: none; }
+.snow-footer > span:last-child { font-size: 8px; letter-spacing: 0; }
+.snow-entry { position: absolute; inset: 148px 20px 212px; display: grid; place-items: center; pointer-events: none; }
+.snow-entry > div { width: min(340px,100%); text-align: center; pointer-events: auto; }
+.snow-entry-symbol { display: block; color: #f5fbff; font-size: 53px; font-weight: 200; line-height: 1; margin: 0 auto 23px; }
+.snow-eyebrow { display: block; font-size: 7px; letter-spacing: .16em; color: #e6f4fcb0; }
+.snow-entry h2 { margin: 19px 0 17px; font-size: 29px; font-weight: 400; letter-spacing: -.055em; color: #f4faff; }
+.snow-entry p { font-size: 11px; line-height: 1.95; color: #e2f0f7bf; margin: 0 0 26px; }
+.snow-start { display: flex; justify-content: space-between; align-items: center; width: 210px; margin: auto; padding: 13px 17px; border: 1px solid #f4faff; border-radius: 25px; color: #526e82; background: #edf7fc; font-size: 11px; }
+.snow-start span { font-size: 18px; line-height: 1; }
+.snow-preview { border: 0; background: none; font-size: 9px; color: #e6f3fcc2; padding: 8px 12px; margin-top: 10px; }
+.snow-entry .snow-message { font-size: 10px; line-height: 1.7; color: #fff7e8; margin: 15px 0 0; word-break: keep-all; }
+.snow-message:empty { display: none; }
+@media(max-width:700px) {
+ .snow-header { top: 90px; left: 23px; right: 23px; }
+ .snow-header > span { font-size: 5.5px; gap: 7px; }
+ .snow-status { font-size: 6px; gap: 5px; }
+ .snow-stats { top: 26px; right: 23px; gap: 12px; }
+ .snow-stats > div { gap: 7px; }
+ .snow-stats span { font-size: 5px; }
+ .snow-stats b { font-size: 20px; }
+ .snow-brand { left: 24px; bottom: 139px; }
+ .snow-brand h1 { font-size: 95px; }
+ .snow-brand p { font-size: 8px; line-height: 1.6; max-width: 280px; margin-top: 20px; }
+ .snow-controls { left: 24px; right: auto; bottom: 70px; padding: 11px 15px; gap: 14px; }
+ .snow-controls button { font-size: 8px; }
+ .snow-footer { left: 24px; right: 24px; bottom: 22px; flex-direction: column; gap: 8px; font-size: 6px; }
+ .snow-footer > span:last-child { font-size: 7px; }
+ .snow-entry { inset: 123px 24px 257px; }
+ .snow-entry h2 { font-size: 25px; }
+ .snow-entry p { font-size: 10px; margin-bottom: 20px; }
+ .snow-entry-symbol { font-size: 42px; margin-bottom: 18px; }
+}
+@media(max-height:720px) {
+ .snow-entry-symbol { display: none; }
+ .snow-entry h2 { margin: 12px 0; font-size: 25px; }
+ .snow-entry p { font-size: 10px; margin-bottom: 16px; }
+}
+@media(max-height:520px) {
+ .snow-header { top: 27px; left: 94px; }
+ .snow-stats { display: none; }
+ .snow-entry { inset: 70px 20px 100px; }
+ .snow-entry h2 { font-size: 22px; }
+ .snow-entry p:not(.snow-message) { display: none; }
+ .snow-brand { bottom: 83px; left: 23px; }
+ .snow-brand h1 { font-size: 59px; }
+ .snow-brand p,.snow-footer { display: none; }
+ .snow-controls { left: 23px; bottom: 30px; }
+}

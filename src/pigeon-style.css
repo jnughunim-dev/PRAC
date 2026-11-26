@@ -1,0 +1,40 @@
+[data-page="pigeon-attack"] { background: #fff; color: #000; color-scheme: light; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.pigeon-scene { position: relative; width: 100%; height: 100svh; min-height: 360px; background: #fff; color: #000; isolation: isolate; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.pigeon-scene [hidden] { display: none !important; }
+.pigeon-scene button { appearance: none; border: 0; border-radius: 0; background: transparent; color: #000; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pigeon-scene button:focus-visible, .pigeon-scroll:focus-visible { outline: 1px solid #000; outline-offset: 7px; }
+.pigeon-scene button:disabled { opacity: .4; cursor: default; }
+.pigeon-scroll { position: absolute; z-index: 1; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.pigeon-scroll::-webkit-scrollbar { display: none; }
+.pigeon-world { position: relative; width: 100%; min-height: 100%; }
+.pigeon-canvas { position: sticky; top: 0; display: block; width: 100%; pointer-events: none; z-index: 1; }
+.pigeon-title { position: fixed; z-index: 0; top: 4svh; left: 50%; width: max-content; margin: 0; transform: translateX(-50%); font-size: min(14.3vw, 25.6svh); font-weight: 750; line-height: .81; letter-spacing: -.072em; text-align: center; pointer-events: none; user-select: none; }
+.pigeon-title span { display: block; }
+.pigeon-title span + span { margin-top: .025em; }
+.pigeon-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pigeon-counter { position: absolute; z-index: 3; left: 3%; top: 50%; transform: translateY(calc(-50% - 7px)); min-height: 48px; display: flex; align-items: center; font-size: clamp(22px, 2.5vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.pigeon-counter.has-lightning { transform: translateY(-50%); }
+.pigeon-scene .pigeon-feed { position: fixed; z-index: 3; right: 3%; top: 50%; transform: translateY(calc(-50% - 7px)); min-height: 48px; padding: 0; font-size: clamp(22px, 2.5vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -.065em; }
+.pigeon-counter.has-lightning ~ .pigeon-feed { transform: translateY(-50%); }
+.pigeon-wait { position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); width: 2.65em; height: 2px; overflow: hidden; border-radius: 1px; background: #b3b3b3; pointer-events: none; }
+.pigeon-wait i { display: block; width: 100%; height: 100%; background: #000; transform-origin: right; scale: 0 1; }
+.pigeon-lightning { display: grid; place-items: center; padding: 0; width: 48px; height: 52px; transition: transform 140ms ease; }
+.pigeon-lightning svg { display: block; width: 30px; height: 40px; fill: currentColor; }
+.pigeon-lightning:hover { transform: rotate(-8deg) scale(1.12); }
+.pigeon-lightning:active { transform: scale(.92); }
+.pigeon-idle { position: absolute; z-index: 2; left: 50%; top: var(--pigeon-intro-foot, 60%); transform: translate(-50%, -94%); width: min(13.5vw, 24svh); aspect-ratio: 1; padding: 0; }
+.pigeon-camera { position: fixed; z-index: 4; bottom: max(4svh, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: 8.8em; padding: .6em .9em; font-size: clamp(14px, 1.6vw, 28px); line-height: 1; font-weight: 700; letter-spacing: -.045em; text-align: center; white-space: nowrap; }
+.pigeon-scene .pigeon-camera { background: #000; color: #fff; transition: none; }
+@media (hover: hover) { .pigeon-scene .pigeon-camera:hover { background: #222; } }
+.pigeon-message { position: absolute; z-index: 5; left: 50%; bottom: 9%; transform: translateX(-50%); width: min(430px, 85vw); padding: 8px 12px; margin: 0; color: #555; background: #fffffff2; font-size: 11px; text-align: center; line-height: 1.6; }
+.pigeon-message:empty { display: none; }
+@media (max-width: 700px) {
+ .pigeon-title { font-size: 19.4vw; }
+ .pigeon-counter { left: 5%; font-size: 25px; }
+ .pigeon-scene .pigeon-feed { right: 5%; font-size: 25px; }
+ .pigeon-idle { width: min(23.5vw, 20svh); }
+ .pigeon-camera { font-size: 17px; }
+ .pigeon-lightning { width: 42px; height: 48px; }
+ .pigeon-lightning svg { width: 26px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) { .pigeon-lightning { transition: none; } }
