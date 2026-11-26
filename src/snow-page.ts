@@ -90,7 +90,7 @@ export function mountSnow() {
         const error = new Error('인식 작업을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.')
         if (rejectInit) { clearTimeout(initTimer); rejectInit = null; reject(error) } else fail(error, session)
       }
-      active.postMessage({ type: 'init', root: new URL('/vendor/mediapipe', location.origin).href, wasmRoot: new URL('/vendor/mediapipe/wasm', location.origin).href })
+      active.postMessage({ type: 'init', root: new URL(`${import.meta.env.BASE_URL}vendor/mediapipe`, location.origin).href, wasmRoot: new URL(`${import.meta.env.BASE_URL}vendor/mediapipe/wasm`, location.origin).href })
     })
   }
   async function start() {

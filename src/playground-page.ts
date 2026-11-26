@@ -182,7 +182,7 @@ export function mountPlayground() {
   }, 50)
   root.querySelector('.play-share')!.addEventListener('click', async () => {
     invite.hidden = false; clearInput()
-    inviteURL.value = `${location.origin}/?view=playground`
+    inviteURL.value = new URL('?view=playground', location.href).href
     try {
       const info = await fetch('/playground/info').then(response => response.json())
       if (['localhost', '127.0.0.1', '0.0.0.0'].includes(location.hostname) && info.urls?.length) inviteURL.value = info.urls[0]

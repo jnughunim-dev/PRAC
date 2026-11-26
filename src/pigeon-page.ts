@@ -94,7 +94,7 @@ export function mountPigeonAttack() {
         const error = new Error('Unable to load tracking. Refresh the page and try again.')
         if (rejectInit) { clearTimeout(initTimer); rejectInit = null; reject(error) } else fail(error, session)
       }
-      active.postMessage({ type: 'init', root: new URL('/vendor/mediapipe', location.origin).href })
+      active.postMessage({ type: 'init', root: new URL(`${import.meta.env.BASE_URL}vendor/mediapipe`, location.origin).href })
     })
   }
   async function start() {

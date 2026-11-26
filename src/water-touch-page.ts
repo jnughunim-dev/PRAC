@@ -120,7 +120,7 @@ export function mountWaterTouch() {
         console.warn('MediaPipe worker:', event.message)
         if (initReject) { clearTimeout(initTimer); initReject = null; reject(error) } else fail(error, currentSession)
       })
-      activeWorker.postMessage({ type: 'init', wasmRoot: new URL('/vendor/mediapipe/wasm', location.origin).href, model: new URL('/vendor/mediapipe/hand_landmarker.task', location.origin).href })
+      activeWorker.postMessage({ type: 'init', wasmRoot: new URL(`${import.meta.env.BASE_URL}vendor/mediapipe/wasm`, location.origin).href, model: new URL(`${import.meta.env.BASE_URL}vendor/mediapipe/hand_landmarker.task`, location.origin).href })
     })
   }
   async function startCamera() {

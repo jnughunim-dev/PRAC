@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { attachPlayground, playgroundInfo } from './server/playground-room.mjs'
 
 export default defineConfig(({ command, isPreview }) => ({
+  // Local servers use /; the Pages workflow supplies the repository's base path.
+  base: process.env.PAGES_BASE_PATH || '/',
   server: {
     host: '0.0.0.0',
     https: command === 'serve' && !isPreview ? {
