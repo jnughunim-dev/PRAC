@@ -1,29 +1,20 @@
 {
-  "name": "livecode_prac",
+  "name": "livecode_prac2",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/setup-https.mjs",
     "dev": "vite",
-    "cert:setup": "node scripts/setup-https.mjs",
-    "cert:trust": "node scripts/setup-https.mjs --trust",
-    "build": "tsc && vite build && node scripts/precompress.mjs",
-    "assets:optimize": "node scripts/optimize-png.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "build": "tsc && vite build",
     "preview": "vite preview",
-    "start": "node server/serve.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/three": "^0.187.0",
-    "@types/ws": "^8.18.2",
+    "happy-dom": "^21.0.4",
     "typescript": "~7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.0"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "1.2.3",
-    "three": "^0.187.0",
-    "ws": "^8.22.1"
+    "@supabase/supabase-js": "^2.120.0"
   }
 }
